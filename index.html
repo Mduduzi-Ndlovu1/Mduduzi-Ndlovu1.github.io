@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mduduzi Ndlovu — Full-Stack &amp; Applied AI Engineer</title>
-  <meta name="description" content="Portfolio of Mduduzi Ndlovu — full-stack engineer building applied-AI products that hold up in production. Flagship project: AskMyDocs, a grounded RAG assistant with citations, a jev (TypeSafe) router, enterprise controls and a 147-test verification suite.">
+  <meta name="description" content="Portfolio of Mduduzi Ndlovu — full-stack engineer building applied-AI products that hold up in production. Ask my portfolio: a live AskMyDocs widget answers questions about his experience, projects and evaluation results with citations.">
   <meta name="theme-color" content="#0b2f28">
   <meta property="og:title" content="Mduduzi Ndlovu — Full-Stack &amp; Applied AI Engineer">
-  <meta property="og:description" content="Full-stack engineer with 2+ years of delivery experience. I build AI products that hold up in production — see AskMyDocs: grounded RAG, citations, guardrails, jev routing, 147 tests.">
+  <meta property="og:description" content="Full-stack engineer with 2+ years of delivery experience. I build AI products that hold up in production — ask my portfolio directly: cited answers from my CV, project docs and evaluation reports.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mduduzi-ndlovu1.github.io/">
   <meta property="og:image" content="https://mduduzi-ndlovu1.github.io/assets/askmydocs-demo-poster.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mduduzi Ndlovu — Full-Stack &amp; Applied AI Engineer">
-  <meta name="twitter:description" content="I build AI products that hold up in production. Flagship: AskMyDocs — grounded RAG with citations, guardrails, jev routing and 147 tests.">
+  <meta name="twitter:description" content="I build AI products that hold up in production. Ask my portfolio — a live AskMyDocs widget with cited answers from my CV, project docs and evaluation reports.">
   <meta name="twitter:image" content="https://mduduzi-ndlovu1.github.io/assets/askmydocs-demo-poster.png">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <style>
@@ -313,6 +313,116 @@
     .footer-inner a { text-decoration: none; border-bottom: 1px solid rgba(86, 107, 101, 0.4); }
     .footer-inner a:hover { color: var(--teal); border-color: var(--teal); }
 
+    /* ------------------------------------------------------------------ ask my portfolio widget */
+    .ask-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+      box-shadow: 0 24px 54px rgba(11, 47, 40, 0.12); overflow: hidden;
+    }
+    .ask-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 16px 20px; color: #eaf5f1;
+      background: linear-gradient(120deg, #0e352d 0%, #0b2f28 58%, #08211c 100%);
+    }
+    .ask-brand { display: flex; align-items: center; gap: 11px; }
+    .ask-logo {
+      width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #9fe3c9, #58c0a4); color: #0b2f28; font-size: 18px; flex: none;
+    }
+    .ask-brand-text strong { display: block; font-size: 15px; letter-spacing: -0.01em; }
+    .ask-brand-text span { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em; color: #9fc3b8; margin-top: 2px; }
+    .ask-mode {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em; white-space: nowrap;
+      border: 1px solid rgba(159, 227, 201, 0.35); color: var(--mint); border-radius: 999px; padding: 5px 10px;
+    }
+    .ask-mode.live { background: rgba(159, 227, 201, 0.18); font-weight: 700; }
+    .ask-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 20px 4px; }
+    .ask-chip {
+      font: inherit; font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-align: left;
+      background: #f3f8f4; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .ask-chip:hover { background: #e4f2ee; border-color: var(--teal); color: var(--teal); }
+    .ask-chip-error { font-size: 12.5px; color: #9f1239; }
+    .ask-thread {
+      margin: 14px 20px 0; padding: 14px; border: 1px solid var(--line); border-radius: 16px;
+      background: linear-gradient(180deg, #fdfefd 0%, #f7fbf9 100%);
+      min-height: 132px; max-height: 440px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .ask-empty { margin: auto; color: var(--muted); font-size: 13.5px; text-align: center; padding: 18px 10px; max-width: 520px; line-height: 1.55; }
+    .ask-q {
+      align-self: flex-end; max-width: 86%; color: #fff; font-size: 13.5px; line-height: 1.5;
+      background: linear-gradient(135deg, #0f6b5c, #0b4a41); padding: 10px 14px;
+      border-radius: 14px 14px 5px 14px; box-shadow: 0 6px 16px rgba(15, 107, 92, 0.2);
+    }
+    .ask-a { align-self: flex-start; width: 100%; display: flex; flex-direction: column; gap: 8px; }
+    .ask-bubble {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px 14px 14px 5px;
+      padding: 12px 15px; font-size: 14px; line-height: 1.6; color: var(--ink);
+      box-shadow: 0 4px 14px rgba(11, 58, 50, 0.05); word-break: break-word;
+    }
+    .ask-bubble a { color: var(--teal); font-weight: 600; }
+    .ask-a.blocked .ask-bubble { background: #ffe9ef; border-color: #f3b9c9; }
+    .ask-a.refused .ask-bubble { background: #fffaf3; border-color: #f1d3a8; }
+    .ask-cites { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+    .ask-cite {
+      border: 1px solid var(--line); border-left: 3px solid var(--teal); background: #fbfdfc;
+      border-radius: 10px; padding: 9px 11px; font-size: 12px;
+    }
+    .ask-cite-head { font-weight: 700; color: #0b4a41; margin-bottom: 3px; word-break: break-word; }
+    .ask-cite-num { font-family: var(--mono); font-size: 11px; }
+    .ask-cite-sec { color: var(--muted); font-weight: 500; }
+    .ask-cite-snip { color: #39514c; line-height: 1.45; }
+    .ask-cite-link {
+      display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: 10.5px; font-weight: 650;
+      color: var(--teal); text-decoration: none; border-bottom: 1px solid rgba(15, 107, 92, 0.35);
+    }
+    .ask-cite-link:hover { border-color: var(--teal); }
+    .ask-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 11.5px; color: var(--muted); padding: 0 2px; }
+    .ask-tag { font-weight: 700; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 7px; border-radius: 99px; }
+    .ask-tag.grounded { background: #e4f2ee; color: #0b4a41; }
+    .ask-tag.refused { background: #fff4e5; color: #b45309; }
+    .ask-tag.blocked { background: #ffe9ef; color: #9f1239; }
+    .ask-notice {
+      font-family: var(--mono); font-size: 10.5px; color: #8a5a16; background: #fbf3e4;
+      border: 1px solid #eed9b4; border-radius: 8px; padding: 6px 9px;
+    }
+    .ask-loading { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; padding: 4px 2px; }
+    .ask-spinner {
+      width: 15px; height: 15px; border-radius: 50%; border: 2px solid #cfe3dd;
+      border-top-color: var(--teal); animation: ask-spin 0.8s linear infinite; flex: none;
+    }
+    @keyframes ask-spin { to { transform: rotate(360deg); } }
+    .ask-fb { display: flex; gap: 5px; align-items: center; }
+    .ask-fb button {
+      border: 1px solid var(--line); background: #fbfdfc; border-radius: 8px; padding: 2px 8px;
+      font-size: 12px; cursor: pointer; filter: grayscale(1); opacity: 0.75;
+      transition: background 0.12s, border-color 0.12s, filter 0.12s, opacity 0.12s;
+    }
+    .ask-fb button:hover { background: #e4f2ee; filter: none; opacity: 1; }
+    .ask-fb button.selected { background: #e4f2ee; border-color: var(--teal); filter: none; opacity: 1; }
+    .ask-fb button:disabled { opacity: 0.55; cursor: default; }
+    .ask-fb-note { font-size: 11.5px; color: var(--teal); font-weight: 650; }
+    .ask-form { display: flex; gap: 10px; padding: 14px 20px 8px; align-items: center; }
+    .ask-form input {
+      flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px;
+      font: inherit; font-size: 14px; color: var(--ink); background: #fbfdfc;
+    }
+    .ask-form input:focus { outline: 2px solid #9cc9bd; border-color: var(--teal); }
+    .ask-form button {
+      border: 0; border-radius: 11px; padding: 11px 20px; font: inherit; font-size: 14px; font-weight: 650;
+      color: #fff; background: linear-gradient(135deg, #0f6b5c, #0b4a41); cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 107, 92, 0.25);
+    }
+    .ask-form button:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
+    .ask-foot { margin: 0; padding: 4px 20px 18px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .ask-foot code { font-family: var(--mono); font-size: 11px; background: rgba(15, 107, 92, 0.08); padding: 1px 5px; border-radius: 5px; }
+    .ask-foot a { color: var(--teal); font-weight: 600; }
+    .cite-ref {
+      display: inline-block; font-size: 11px; font-weight: 750; color: #0b4a41; background: #e4f2ee;
+      border-radius: 6px; padding: 1px 5px; margin: 0 1px; vertical-align: 1px; font-family: var(--mono);
+    }
+
     /* ------------------------------------------------------------------ reveal */
     .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .reveal.in { opacity: 1; transform: none; }
@@ -375,6 +485,7 @@
       </a>
       <nav aria-label="Primary">
         <ul class="nav-links" id="navLinks">
+          <li><a href="#ask">Ask</a></li>
           <li><a href="#askmydocs">AskMyDocs</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#experience">Experience</a></li>
@@ -401,7 +512,8 @@
             applied-AI systems like <strong>AskMyDocs</strong>.
           </p>
           <div class="hero-ctas">
-            <a class="btn primary" href="#askmydocs">Explore AskMyDocs ↓</a>
+            <a class="btn primary" href="#ask">Ask my portfolio ↓</a>
+            <a class="btn ghost" href="#askmydocs">Explore AskMyDocs</a>
             <a class="btn ghost" href="mailto:Mduduzindlovu02@gmail.com">Email me</a>
           </div>
           <p class="availability">
@@ -418,7 +530,8 @@
           </div>
           <p class="terminal-line"><b>$</b> pytest -q &amp;&amp; node e2e/enterprise-e2e.mjs</p>
           <ul class="checks">
-            <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> pytest suite</span><span class="check-val">147 passed</span></li>
+            <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> pytest suite</span><span class="check-val">166 passed</span></li>
+            <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> Portfolio Q&amp;A · cited</span><span class="check-val">31 / 31</span></li>
             <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> Enterprise E2E</span><span class="check-val">62 / 62 checks</span></li>
             <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> Golden set · qwen3:4b</span><span class="check-val">35 / 36 · 97.2%</span></li>
             <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> jev router evaluation</span><span class="check-val">37 / 37 cases</span></li>
@@ -437,12 +550,54 @@
     <!-- ============================================================ STATS -->
     <div class="stats" aria-label="AskMyDocs key numbers">
       <div class="wrap stats-grid">
-        <div class="stat"><div class="stat-num">147</div><div class="stat-label">automated tests passing</div></div>
+        <div class="stat"><div class="stat-num">166</div><div class="stat-label">automated tests passing</div></div>
         <div class="stat"><div class="stat-num">62<span>/62</span></div><div class="stat-label">enterprise E2E checks on production-configured servers</div></div>
         <div class="stat"><div class="stat-num">97.2<span>%</span></div><div class="stat-label">golden-set pass rate · qwen3:4b-instruct (35/36)</div></div>
-        <div class="stat"><div class="stat-num">37<span>/37</span></div><div class="stat-label">jev router labelled cases (local fallback)</div></div>
+        <div class="stat"><div class="stat-num">31<span>/31</span></div><div class="stat-label">portfolio Q&amp;A answers scored &amp; cited (precomputed with qwen3:4b)</div></div>
       </div>
     </div>
+
+    <!-- ============================================================ ASK MY PORTFOLIO -->
+    <section class="section" id="ask">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Ask my portfolio — powered by AskMyDocs</p>
+          <h2>Have a question? Ask my documents.</h2>
+          <p class="section-lede">
+            This assistant is AskMyDocs running over my public portfolio documents — CV, project deep-dives,
+            evaluation reports and FAQ — with every answer citing its source. It is a lightweight preview
+            (<span id="askModeLabel">precomputed with qwen3:4b-instruct</span>); open-ended live answers switch on
+            when the demo backend is connected.
+          </p>
+        </div>
+
+        <div class="ask-card reveal" id="askCard">
+          <div class="ask-head">
+            <div class="ask-brand">
+              <span class="ask-logo" aria-hidden="true">◈</span>
+              <div class="ask-brand-text">
+                <strong>AskMyDocs</strong>
+                <span id="askCorpusInfo">portfolio workspace · 8 public documents</span>
+              </div>
+            </div>
+            <span class="ask-mode" id="askModeBadge">static preview · precomputed</span>
+          </div>
+          <div class="ask-chips" id="askChips" aria-label="Suggested questions"></div>
+          <div class="ask-thread" id="askThread" aria-live="polite">
+            <div class="ask-empty" id="askEmpty">Pick a suggested question or type your own — answers come with the document passage they were taken from.</div>
+          </div>
+          <form class="ask-form" id="askForm" autocomplete="off">
+            <input id="askInput" type="text" maxlength="300" placeholder="Ask about my experience, projects, AskMyDocs or availability…" aria-label="Ask a question about Mduduzi's portfolio">
+            <button type="submit" id="askSubmit">Ask</button>
+          </form>
+          <p class="ask-foot">
+            Static preview: questions are matched to precomputed, cited answers generated from <code>portfolio-docs/</code>
+            by the real AskMyDocs pipeline. For anything open-ended, email
+            <a href="mailto:Mduduzindlovu02@gmail.com">Mduduzindlovu02@gmail.com</a> or run AskMyDocs locally with Ollama.
+          </p>
+        </div>
+      </div>
+    </section>
 
     <!-- ============================================================ FLAGSHIP -->
     <section class="section" id="askmydocs">
@@ -477,7 +632,7 @@
             <dl>
               <dt>Role</dt><dd>Solo build — architecture, backend, UI, tests, docs, CI</dd>
               <dt>Stack</dt><dd>Python · FastAPI · Ollama (qwen3:4b) · jev / TypeSafe System One · vanilla JS · Playwright · pytest · GitHub Actions</dd>
-              <dt>Evidence</dt><dd>147 tests · 62/62 enterprise E2E · 17/17 dev E2E · 37/37 router cases · 97.2% golden set</dd>
+              <dt>Evidence</dt><dd>166 tests · 62/62 enterprise E2E · 17/17 dev E2E · 37/37 router cases · 97.2% golden set · 31/31 portfolio Q&amp;A</dd>
               <dt>License</dt><dd>MIT · public repo · CI passing</dd>
             </dl>
           </div>
@@ -509,7 +664,7 @@
         <figure class="demo-frame reveal" id="demo">
           <div class="demo-bar" aria-hidden="true">
             <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
-            <span class="demo-label">askmydocs-demo.mp4 — 60 seconds, real local qwen3:4b-instruct</span>
+            <span class="demo-label">askmydocs-demo.mp4 — 76 seconds, real local qwen3:4b-instruct</span>
           </div>
           <video controls preload="none" playsinline poster="assets/askmydocs-demo-poster.png" width="1280" height="720" aria-label="AskMyDocs 60-second product demo">
             <source src="assets/askmydocs-demo.mp4" type="video/mp4">
@@ -743,6 +898,8 @@
     </div>
   </footer>
 
+  <script src="assets/portfolio-config.js"></script>
+  <script src="assets/portfolio-widget.js"></script>
   <script>
     (function () {
       var nav = document.getElementById("nav");

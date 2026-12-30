@@ -5,7 +5,27 @@ GitHub Pages at **https://mduduzi-ndlovu1.github.io/**.
 
 - `index.html` — self-contained page (embedded CSS + minimal JS, no external fonts or CDNs)
 - `assets/` — screenshots, demo video/GIF and poster for the flagship **AskMyDocs** project
+- `assets/portfolio-qa.json` — precomputed "Ask my portfolio" answers (generated with the
+  real AskMyDocs pipeline over `../askmydocs/portfolio-docs/`; 31 cited Q&A pairs)
+- `assets/portfolio-widget.js` — the **Ask my portfolio** widget (in-browser matching,
+  citations, optional live AskMyDocs backend, automatic fallback, feedback)
+- `assets/portfolio-config.js` — **the Mode B switch**: set `liveApiUrl` to a deployed
+  read-only AskMyDocs demo backend to turn on live answers (no other change needed)
 - Flagship source: **[Mduduzi-Ndlovu1/askmydocs](https://github.com/Mduduzi-Ndlovu1/askmydocs)** (MIT)
+
+## Ask my portfolio (AskMyDocs widget)
+
+- **Mode A (default, live):** answers come from `assets/portfolio-qa.json` — precomputed by
+  running AskMyDocs + `qwen3:4b-instruct` over the public corpus. Free-text questions are
+  matched in the browser to the closest precomputed answer; each answer shows its citations
+  and links to the source markdown in `askmydocs/portfolio-docs/`.
+- **Mode B (flip-on):** edit `assets/portfolio-config.js` and set
+  `liveApiUrl: "https://your-demo-host"`. The widget then calls
+  `POST <liveApiUrl>/api/ask` (read-only demo profile: `ASKMYDOCS_DEMO_MODE=true`,
+  per-IP rate limited, admin key protects metrics/audit, no keys in this static site) and
+  falls back to the precomputed answers automatically if the backend is unreachable.
+- Full runbook (deploy, flip on/off, refresh content, privacy boundary, tests):
+  `../askmydocs/docs/PORTFOLIO-ASSISTANT.md`.
 
 ## Updating
 
@@ -22,7 +42,8 @@ Assets for AskMyDocs come from `../askmydocs/docs/demo/` and `../askmydocs/docs/
 | Site asset | Source |
 |---|---|
 | `assets/askmydocs-demo.mp4` / `.gif` / `-poster.png` | `askmydocs/docs/demo/` |
-| `assets/askmydocs-answer.png` | `askmydocs/docs/screenshots/08-enterprise-answer-feedback.png` |
+| `assets/portfolio-qa.json` | `askmydocs/scripts/build_portfolio_qa.py --copy-to ../portfolio-site/assets/portfolio-qa.json` |
+| `assets/askmydocs-answer.png` | `askmydocs/docs/screenshots/02-answer-citations.png` |
 | `assets/askmydocs-doclist.png` | `askmydocs/docs/screenshots/09-enterprise-doc-list.png` |
 | `assets/askmydocs-overview.png` | `askmydocs/docs/screenshots/10-enterprise-overview.png` |
 | `assets/askmydocs-guardrail.png` | `askmydocs/docs/screenshots/11-enterprise-injection-blocked.png` |
