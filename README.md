@@ -6,7 +6,7 @@ GitHub Pages at **https://mduduzi-ndlovu1.github.io/**.
 - `index.html` — self-contained page (embedded CSS + minimal JS, no external fonts or CDNs)
 - `assets/` — screenshots, demo video/GIF and poster for the flagship **AskMyDocs** project
 - `assets/portfolio-qa.json` — precomputed "Ask my portfolio" answers (generated with the
-  real AskMyDocs pipeline over `../askmydocs/portfolio-docs/`; 31 cited Q&A pairs)
+  real AskMyDocs pipeline over `../askmydocs/portfolio-docs/`; 38 cited Q&A pairs including sales/objection questions)
 - `assets/portfolio-widget.js` — the **Ask my portfolio** widget (in-browser matching,
   citations, optional live AskMyDocs backend, automatic fallback, feedback)
 - `assets/portfolio-config.js` — **the Mode B switch**: set `liveApiUrl` to a deployed
@@ -21,7 +21,7 @@ GitHub Pages at **https://mduduzi-ndlovu1.github.io/**.
   and links to the source markdown in `askmydocs/portfolio-docs/`.
 - **Mode B (flip-on):** edit `assets/portfolio-config.js` and set
   `liveApiUrl: "https://your-demo-host"`. The widget then calls
-  `POST <liveApiUrl>/api/ask` (read-only demo profile: `ASKMYDOCS_DEMO_MODE=true`,
+  `POST <liveApiUrl>/api/ask` (read-only demo profile: `ASKMYDOCS_DEMO_MODE=true`, `ASKMYDOCS_SALES_MODE=true`,
   per-IP rate limited, admin key protects metrics/audit, no keys in this static site) and
   falls back to the precomputed answers automatically if the backend is unreachable.
 - **Currently enabled:** `liveApiUrl` points at a read-only AskMyDocs demo backend running on

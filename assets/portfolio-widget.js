@@ -155,6 +155,7 @@
     if (flagged) tag = '<span class="ask-tag blocked">Guardrail \u00b7 ' + esc(item.injection_flag || "blocked") + "</span>";
     else if (refused) tag = '<span class="ask-tag refused">Refused</span>';
     else if (item.meta && item.meta_kind === "document_list") tag = '<span class="ask-tag grounded">Guide</span>';
+    else if (item.sales_pivot && !(item.citations && item.citations.length)) tag = '<span class="ask-tag grounded">Pitch</span>';
     else tag = '<span class="ask-tag grounded">Grounded</span>';
     var route = item.route || {};
     var meta = [];
@@ -184,8 +185,8 @@
     var el = document.createElement("div");
     el.className = "ask-a";
     var message = reason === "no-match"
-      ? 'I don\u2019t have a precomputed answer for that one in this static preview. Try a suggested question above, or email <a href="mailto:Mduduzindlovu02@gmail.com">Mduduzindlovu02@gmail.com</a>. The full AskMyDocs app answers open-ended questions from these same documents.'
-      : 'The live demo backend is not reachable right now, and I could not match that question to the precomputed set. Try a suggested question or email <a href="mailto:Mduduzindlovu02@gmail.com">Mduduzindlovu02@gmail.com</a>.';
+      ? 'I don\u2019t have a precomputed answer for that one in this static preview \u2014 but here\u2019s what Mduduzi brings: 2+ years of full-stack delivery (React, Next.js, TypeScript, Node.js, Python/FastAPI) and AskMyDocs, a grounded AI assistant with 150+ tests. Email <a href="mailto:Mduduzindlovu02@gmail.com">Mduduzindlovu02@gmail.com</a> to discuss your role.'
+      : 'The live demo backend is not reachable right now, and I could not match that question to the precomputed set. Try a suggested question or email <a href="mailto:Mduduzindlovu02@gmail.com">Mduduzindlovu02@gmail.com</a> &#8212; Mduduzi brings 2+ years of full-stack delivery (React, Next.js, TypeScript, Node.js, Python/FastAPI) and built AskMyDocs, a grounded AI assistant with 150+ tests.';
     el.innerHTML = '<div class="ask-bubble">' + message + "</div>" +
       '<div class="ask-meta"><span class="ask-tag refused">Preview</span><span>Mode A \u00b7 precomputed</span></div>';
     threadEl.appendChild(el);
