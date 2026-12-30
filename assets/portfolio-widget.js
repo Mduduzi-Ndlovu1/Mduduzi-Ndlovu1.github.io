@@ -298,6 +298,8 @@
     badgeEl.textContent = "live demo connected";
     badgeEl.classList.add("live");
     if (modeLabelEl) modeLabelEl.textContent = "live answers from the AskMyDocs demo backend, with precomputed fallback";
+    var footEl = document.getElementById("askFoot");
+    if (footEl) footEl.innerHTML = "Live demo: answers are generated live by AskMyDocs running on Mduduzi\u2019s PC (qwen3:4b-instruct) over the same <code>portfolio-docs/</code> corpus, with citations. If the backend is offline, the widget automatically falls back to precomputed answers.";
   }
 
   fetch("assets/portfolio-qa.json", { cache: "no-cache" })

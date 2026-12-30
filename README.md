@@ -24,6 +24,11 @@ GitHub Pages at **https://mduduzi-ndlovu1.github.io/**.
   `POST <liveApiUrl>/api/ask` (read-only demo profile: `ASKMYDOCS_DEMO_MODE=true`,
   per-IP rate limited, admin key protects metrics/audit, no keys in this static site) and
   falls back to the precomputed answers automatically if the backend is unreachable.
+- **Currently enabled:** `liveApiUrl` points at a read-only AskMyDocs demo backend running on
+  Mduduzi's PC through an HTTPS tunnel (`scripts/live-demo.ps1 -Publish` in the askmydocs
+  repo). The URL is ephemeral; if the PC/tunnel is offline the widget shows precomputed
+  answers. Revert with `scripts/stop-live-demo.ps1 -ResetSite` (sets `liveApiUrl` to `""`
+  and pushes).
 - Full runbook (deploy, flip on/off, refresh content, privacy boundary, tests):
   `../askmydocs/docs/PORTFOLIO-ASSISTANT.md`.
 
