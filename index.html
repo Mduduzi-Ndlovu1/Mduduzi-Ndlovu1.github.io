@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mduduzi Ndlovu — Full-Stack &amp; Applied AI Engineer</title>
+  <meta name="description" content="Portfolio of Mduduzi Ndlovu — full-stack engineer building applied-AI products that hold up in production. Flagship project: AskMyDocs, a grounded RAG assistant with citations, a jev (TypeSafe) router, enterprise controls and a 147-test verification suite.">
+  <meta name="theme-color" content="#0b2f28">
+  <meta property="og:title" content="Mduduzi Ndlovu — Full-Stack &amp; Applied AI Engineer">
+  <meta property="og:description" content="Full-stack engineer with 2+ years of delivery experience. I build AI products that hold up in production — see AskMyDocs: grounded RAG, citations, guardrails, jev routing, 147 tests.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mduduzi-ndlovu1.github.io/">
+  <meta property="og:image" content="https://mduduzi-ndlovu1.github.io/assets/askmydocs-demo-poster.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mduduzi Ndlovu — Full-Stack &amp; Applied AI Engineer">
+  <meta name="twitter:description" content="I build AI products that hold up in production. Flagship: AskMyDocs — grounded RAG with citations, guardrails, jev routing and 147 tests.">
+  <meta name="twitter:image" content="https://mduduzi-ndlovu1.github.io/assets/askmydocs-demo-poster.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <style>
+    :root {
+      --paper: #f4f0e6;
+      --paper-2: #ece6d8;
+      --card: #fbf8f1;
+      --ink: #10221d;
+      --ink-2: #1c3a33;
+      --muted: #566b65;
+      --line: rgba(16, 34, 29, 0.14);
+      --forest: #0b2f28;
+      --forest-2: #08211c;
+      --teal: #0f6b5c;
+      --mint: #9fe3c9;
+      --amber: #c97a1d;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Code", "SFMono-Regular", Consolas, Menlo, monospace;
+      --max: 1140px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background:
+        radial-gradient(900px 520px at 88% -6%, rgba(159, 227, 201, 0.38), transparent 62%),
+        radial-gradient(720px 460px at -8% 32%, rgba(217, 160, 72, 0.14), transparent 60%),
+        var(--paper);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--mint); color: var(--forest); }
+
+    a { color: inherit; }
+
+    img, video { max-width: 100%; height: auto; display: block; }
+
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 100;
+      background: var(--forest); color: #fff; padding: 10px 14px; border-radius: 10px;
+      font-family: var(--mono); font-size: 13px; transition: top 0.2s;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* ------------------------------------------------------------------ nav */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(244, 240, 230, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .monogram {
+      width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+      background: var(--forest); color: var(--mint);
+      font-family: var(--serif); font-weight: 700; font-size: 17px; letter-spacing: -0.02em;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-name { font-weight: 700; font-size: 14.5px; letter-spacing: -0.01em; }
+    .brand-role { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 26px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a {
+      text-decoration: none; font-size: 13.5px; font-weight: 600; color: var(--ink-2);
+      padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color 0.15s, color 0.15s;
+    }
+    .nav-links a:hover { color: var(--teal); border-color: var(--teal); }
+    .nav-cta {
+      font-family: var(--mono); font-size: 12px; text-decoration: none;
+      border: 1.5px solid rgba(16, 34, 29, 0.28); border-radius: 999px; padding: 8px 14px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s; white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--forest); color: #f4f0e6; border-color: var(--forest); }
+    .menu-btn {
+      display: none; border: 1.5px solid rgba(16, 34, 29, 0.25); background: transparent;
+      border-radius: 10px; padding: 7px 10px; cursor: pointer; font-family: var(--mono); font-size: 12px; color: var(--ink);
+    }
+
+    /* ------------------------------------------------------------------ hero */
+    .hero { padding: 72px 0 54px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 52px; align-items: center; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--teal); display: inline-flex; align-items: center; gap: 9px; margin: 0;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #1f9d7a; box-shadow: 0 0 0 4px rgba(31, 157, 122, 0.16); display: inline-block; }
+    h1 {
+      font-family: var(--serif); font-weight: 600; font-size: clamp(2.5rem, 5.1vw, 4.15rem);
+      line-height: 1.03; letter-spacing: -0.024em; margin: 18px 0 20px;
+    }
+    h1 em {
+      font-style: italic; color: var(--teal);
+      background: linear-gradient(transparent 72%, rgba(159, 227, 201, 0.65) 0);
+      padding: 0 2px;
+    }
+    .lede { color: var(--muted); font-size: 1.06rem; line-height: 1.68; max-width: 58ch; margin: 0; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      font-weight: 650; font-size: 14.5px; padding: 13px 22px; border-radius: 999px;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s;
+    }
+    .btn.primary { background: var(--forest); color: #f4f0e6; box-shadow: 0 10px 24px rgba(11, 47, 40, 0.25); }
+    .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(11, 47, 40, 0.32); }
+    .btn.ghost { border: 1.5px solid rgba(16, 34, 29, 0.26); color: var(--ink); background: rgba(251, 248, 241, 0.5); }
+    .btn.ghost:hover { border-color: var(--teal); color: var(--teal); background: var(--card); }
+    .availability {
+      display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+      margin: 24px 0 0; font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+    }
+    .availability span { display: inline-flex; align-items: center; gap: 8px; }
+
+    /* verification card */
+    .verify {
+      position: relative; overflow: hidden; border-radius: 22px; padding: 24px 24px 20px;
+      background: linear-gradient(158deg, #0e352d 0%, #0a2a24 46%, #071d19 100%);
+      color: #e7f3ee; box-shadow: 0 26px 60px rgba(8, 33, 28, 0.35);
+      border: 1px solid rgba(159, 227, 201, 0.16);
+    }
+    .verify::before {
+      content: ""; position: absolute; width: 280px; height: 280px; right: -110px; top: -140px;
+      background: radial-gradient(circle, rgba(159, 227, 201, 0.22), transparent 68%);
+    }
+    .verify-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; position: relative; }
+    .verify-title { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mint); }
+    .version { font-family: var(--mono); font-size: 10.5px; border: 1px solid rgba(159, 227, 201, 0.35); color: var(--mint); padding: 3px 8px; border-radius: 999px; }
+    .terminal-line { font-family: var(--mono); font-size: 12px; color: #9fc3b8; margin: 0 0 8px; position: relative; }
+    .terminal-line b { color: var(--mint); font-weight: 600; }
+    .checks { list-style: none; margin: 0; padding: 0; position: relative; }
+    .checks li {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 13.5px;
+    }
+    .checks li:last-child { border-bottom: 0; }
+    .check-label { display: inline-flex; align-items: center; gap: 9px; color: #c3d9d1; }
+    .tick {
+      width: 17px; height: 17px; border-radius: 50%; background: rgba(159, 227, 201, 0.16);
+      color: var(--mint); display: inline-grid; place-items: center; font-size: 10px; font-weight: 800; flex: none;
+    }
+    .check-val { font-family: var(--mono); font-size: 12px; color: #f2fbf7; white-space: nowrap; }
+    .verify-foot {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: var(--mono); font-size: 11px; color: #9fc3b8; position: relative;
+    }
+    .verify-foot a { color: var(--mint); text-decoration: none; border-bottom: 1px solid rgba(159, 227, 201, 0.4); }
+    .verify-foot a:hover { border-color: var(--mint); }
+
+    /* ------------------------------------------------------------------ stats strip */
+    .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat { padding: 24px 20px 24px 0; }
+    .stat + .stat { padding-left: 24px; border-left: 1px solid var(--line); }
+    .stat-num { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.35rem); letter-spacing: -0.02em; line-height: 1; color: var(--ink); }
+    .stat-num span { color: var(--teal); }
+    .stat-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+
+    /* ------------------------------------------------------------------ sections */
+    .section { padding: 80px 0 20px; }
+    .section-head { margin-bottom: 34px; max-width: 780px; }
+    .kicker { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin: 0 0 12px; }
+    h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 3.6vw, 2.9rem); letter-spacing: -0.022em; line-height: 1.08; margin: 0 0 14px; }
+    .section-lede { color: var(--muted); font-size: 1.02rem; line-height: 1.68; margin: 0; max-width: 72ch; }
+
+    .project-head { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: start; margin-bottom: 30px; }
+    .project-head p { color: var(--muted); font-size: 1rem; line-height: 1.68; margin: 0 0 14px; max-width: 64ch; }
+    .glance { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+    .glance h3 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+    .glance dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 9px 16px; font-size: 13.5px; }
+    .glance dt { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-top: 2px; }
+    .glance dd { margin: 0; color: var(--ink-2); }
+
+    .cards-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0 0 30px; }
+    .fcard {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    }
+    .fcard:hover { transform: translateY(-2px); border-color: rgba(15, 107, 92, 0.4); box-shadow: 0 14px 32px rgba(11, 47, 40, 0.08); }
+    .fcard .num { font-family: var(--mono); font-size: 11px; color: var(--teal); letter-spacing: 0.08em; }
+    .fcard h3 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; letter-spacing: -0.015em; margin: 8px 0 8px; }
+    .fcard p { margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.62; }
+    .fcard code { font-family: var(--mono); font-size: 0.85em; background: rgba(15, 107, 92, 0.08); padding: 1px 5px; border-radius: 5px; color: var(--ink-2); }
+
+    .demo-frame {
+      background: #0a231e; border: 1px solid rgba(159, 227, 201, 0.18); border-radius: 20px;
+      padding: 12px 14px 10px; box-shadow: 0 22px 48px rgba(8, 33, 28, 0.22);
+    }
+    .demo-bar { display: flex; align-items: center; gap: 8px; padding: 2px 4px 10px; }
+    .demo-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+    .demo-label { margin-left: 8px; font-family: var(--mono); font-size: 11px; color: #9fc3b8; letter-spacing: 0.04em; }
+    .demo-frame video { width: 100%; border-radius: 12px; background: #061713; }
+
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 24px; }
+    .gallery figure { margin: 0; }
+    .gallery img {
+      width: 100%; border-radius: 14px; border: 1px solid var(--line);
+      box-shadow: 0 12px 30px rgba(11, 47, 40, 0.1); background: #fff;
+    }
+    .gallery figcaption { font-family: var(--mono); font-size: 11px; letter-spacing: 0.03em; color: var(--muted); margin-top: 9px; }
+
+    .link-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .pill-link {
+      text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: 0.01em;
+      border: 1px solid rgba(16, 34, 29, 0.2); background: var(--card); border-radius: 999px; padding: 9px 15px;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .pill-link:hover { border-color: var(--teal); color: var(--teal); background: #f3faf6; }
+    .pill-link.strong { background: var(--forest); color: #f4f0e6; border-color: var(--forest); }
+    .pill-link.strong:hover { background: #0f463c; color: #fff; }
+
+    .honesty {
+      margin-top: 24px; padding: 16px 18px; border-left: 3px solid var(--amber);
+      background: rgba(251, 243, 228, 0.9); border-radius: 0 12px 12px 0;
+      font-size: 0.92rem; line-height: 1.62; color: #5b4626; max-width: 88ch;
+    }
+    .honesty strong { color: #3f321a; }
+
+    /* ------------------------------------------------------------------ other work */
+    .other-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .pcard {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    }
+    .pcard:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(11, 47, 40, 0.09); border-color: rgba(15, 107, 92, 0.35); }
+    .pcard .pnum { font-family: var(--mono); font-size: 11px; color: var(--teal); letter-spacing: 0.08em; }
+    .pcard h3 { font-family: var(--serif); font-weight: 600; font-size: 1.42rem; letter-spacing: -0.015em; margin: 0; }
+    .pcard p { margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.62; }
+    .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em; padding: 4px 8px; border-radius: 6px; background: #e8f1ec; color: #1c4c42; }
+    .pcard-links { margin-top: auto; padding-top: 8px; display: flex; gap: 16px; font-size: 13.5px; font-weight: 650; }
+    .pcard-links a { color: var(--teal); text-decoration: none; border-bottom: 1px solid rgba(15, 107, 92, 0.35); }
+    .pcard-links a:hover { border-color: var(--teal); }
+
+    /* ------------------------------------------------------------------ experience */
+    .two-col { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 46px; align-items: start; }
+    .job { padding: 20px 0 18px; border-top: 1px solid var(--line); }
+    .job:first-of-type { border-top: 0; padding-top: 0; }
+    .job-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+    .job h3 { font-family: var(--serif); font-weight: 600; font-size: 1.24rem; letter-spacing: -0.012em; margin: 0; }
+    .job .dates { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.04em; white-space: nowrap; }
+    .job .org { font-size: 13px; color: var(--teal); font-weight: 650; margin: 3px 0 9px; }
+    .job ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.94rem; line-height: 1.62; }
+    .job li + li { margin-top: 4px; }
+
+    .edu-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin-bottom: 16px; }
+    .edu-card h3 { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; margin: 0 0 4px; letter-spacing: -0.012em; }
+    .edu-card .org { color: var(--teal); font-weight: 650; font-size: 13px; }
+    .edu-card .dates { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .side-note { background: rgba(232, 241, 236, 0.65); border-radius: 18px; padding: 20px 22px; }
+    .side-note h3 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+    .side-note ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 0.94rem; line-height: 1.7; }
+
+    /* ------------------------------------------------------------------ toolkit */
+    .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 30px; }
+    .skill-card { border-top: 2px solid var(--ink); padding-top: 13px; }
+    .skill-card h3 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { font-size: 12.5px; font-weight: 600; color: var(--ink-2); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+
+    /* ------------------------------------------------------------------ contact */
+    .contact-band {
+      margin: 64px 0 8px; border-radius: 26px; padding: 48px;
+      background:
+        radial-gradient(520px 320px at 92% 8%, rgba(159, 227, 201, 0.2), transparent 65%),
+        linear-gradient(150deg, #0e352d 0%, #0a2a24 55%, #071d19 100%);
+      color: #eaf5f1; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center;
+      box-shadow: 0 30px 70px rgba(8, 33, 28, 0.3);
+    }
+    .contact-band .kicker { color: var(--mint); }
+    .contact-band h2 { color: #f4fbf8; margin-bottom: 14px; }
+    .contact-band p { color: #b9d3ca; font-size: 1rem; line-height: 1.68; margin: 0; max-width: 52ch; }
+    .contact-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 20px; font-family: var(--mono); font-size: 11.5px; color: #9fc3b8; }
+    .contact-links { display: flex; flex-direction: column; gap: 10px; }
+    .contact-links a {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      text-decoration: none; color: #eaf5f1; font-family: var(--mono); font-size: 12.5px;
+      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 13px; padding: 14px 16px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .contact-links a:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(159, 227, 201, 0.6); }
+    .contact-links a span:last-child { color: var(--mint); }
+
+    /* ------------------------------------------------------------------ footer */
+    footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 24px 0 40px; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .footer-inner a { text-decoration: none; border-bottom: 1px solid rgba(86, 107, 101, 0.4); }
+    .footer-inner a:hover { color: var(--teal); border-color: var(--teal); }
+
+    /* ------------------------------------------------------------------ reveal */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ------------------------------------------------------------------ responsive */
+    @media (max-width: 980px) {
+      .hero-grid, .project-head, .two-col, .contact-band { grid-template-columns: 1fr; }
+      .hero { padding-top: 52px; }
+      .other-grid { grid-template-columns: 1fr 1fr; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-band { padding: 36px; }
+    }
+
+    @media (max-width: 820px) {
+      .menu-btn { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0;
+        background: var(--paper); border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 24px 20px;
+        box-shadow: 0 18px 30px rgba(11, 47, 40, 0.08);
+      }
+      .nav-links li { width: 100%; }
+      .nav-links a { display: block; padding: 9px 0; font-size: 15px; }
+      .nav.open .nav-links { display: flex; }
+      .nav-cta { margin-left: auto; }
+    }
+
+    @media (max-width: 720px) {
+      .wrap { padding: 0 18px; }
+      .cards-4, .gallery, .other-grid, .skill-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat { padding: 18px 14px 18px 0; }
+      .stat:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .stat:nth-child(4) { border-top: 1px solid var(--line); }
+      .section { padding-top: 60px; }
+      .contact-band { padding: 28px 22px; border-radius: 20px; }
+      .nav-cta { display: none; }
+      .verify { padding: 20px 18px 16px; }
+      .checks li { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Mduduzi Ndlovu — home">
+        <span class="monogram" aria-hidden="true">MN</span>
+        <span class="brand-text">
+          <span class="brand-name">Mduduzi Ndlovu</span>
+          <span class="brand-role">Full-Stack · Applied AI</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#askmydocs">AskMyDocs</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#toolkit">Toolkit</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="https://github.com/Mduduzi-Ndlovu1" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================================================ HERO -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Durban, South Africa · Remote-ready · Open to Gauteng</p>
+          <h1>Full-stack engineer building <em>AI products</em> that hold up in production.</h1>
+          <p class="lede">
+            I'm <strong>Mduduzi Ndlovu</strong> — a full-stack engineer with 2+ years of professional delivery
+            experience and a BSc in Computer Science &amp; Information Systems from Rhodes University.
+            I ship React, Next.js and Node.js products by day, and build evaluated, guardrailed
+            applied-AI systems like <strong>AskMyDocs</strong>.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn primary" href="#askmydocs">Explore AskMyDocs ↓</a>
+            <a class="btn ghost" href="mailto:Mduduzindlovu02@gmail.com">Email me</a>
+          </div>
+          <p class="availability">
+            <span><span class="dot" aria-hidden="true"></span> Open to Full-Stack / Applied AI roles</span>
+            <span>English &amp; isiZulu</span>
+            <span>Code C1 + own car</span>
+          </p>
+        </div>
+
+        <aside class="verify reveal" aria-label="AskMyDocs verification summary">
+          <div class="verify-head">
+            <span class="verify-title">askmydocs — verification</span>
+            <span class="version">v1.1.0</span>
+          </div>
+          <p class="terminal-line"><b>$</b> pytest -q &amp;&amp; node e2e/enterprise-e2e.mjs</p>
+          <ul class="checks">
+            <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> pytest suite</span><span class="check-val">147 passed</span></li>
+            <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> Enterprise E2E</span><span class="check-val">62 / 62 checks</span></li>
+            <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> Golden set · qwen3:4b</span><span class="check-val">35 / 36 · 97.2%</span></li>
+            <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> jev router evaluation</span><span class="check-val">37 / 37 cases</span></li>
+            <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> Dev browser E2E</span><span class="check-val">17 / 17 checks</span></li>
+            <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> Forbidden-output violations</span><span class="check-val">0</span></li>
+            <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> GitHub Actions CI</span><span class="check-val">passing</span></li>
+          </ul>
+          <div class="verify-foot">
+            <span>local-first · Ollama · MIT</span>
+            <a href="https://github.com/Mduduzi-Ndlovu1/askmydocs" target="_blank" rel="noopener">github.com/Mduduzi-Ndlovu1/askmydocs ↗</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================================================ STATS -->
+    <div class="stats" aria-label="AskMyDocs key numbers">
+      <div class="wrap stats-grid">
+        <div class="stat"><div class="stat-num">147</div><div class="stat-label">automated tests passing</div></div>
+        <div class="stat"><div class="stat-num">62<span>/62</span></div><div class="stat-label">enterprise E2E checks on production-configured servers</div></div>
+        <div class="stat"><div class="stat-num">97.2<span>%</span></div><div class="stat-label">golden-set pass rate · qwen3:4b-instruct (35/36)</div></div>
+        <div class="stat"><div class="stat-num">37<span>/37</span></div><div class="stat-label">jev router labelled cases (local fallback)</div></div>
+      </div>
+    </div>
+
+    <!-- ============================================================ FLAGSHIP -->
+    <section class="section" id="askmydocs">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">01 — Flagship project · Applied AI + full-stack</p>
+          <h2>AskMyDocs</h2>
+          <p class="section-lede">
+            Grounded document Q&amp;A with numbered citations, a <strong>jev (TypeSafe System One)</strong> question
+            router and an enterprise control plane — built end to end: RAG pipeline, guardrails, auth,
+            rate limits, audit trail, evaluation harness and a 62-check enterprise E2E suite.
+          </p>
+        </div>
+
+        <div class="project-head reveal">
+          <div>
+            <p>
+              Ask a question and get an answer <strong>strictly from your documents</strong> — with citations that
+              point back to the exact passage, and an explicit <em>“I don't know based on the provided documents.”</em>
+              when the answer isn't there. Prompt-injection attempts are blocked before retrieval, and
+              guide questions like “what documents reside here?” are routed to instant answers without
+              spending an LLM call.
+            </p>
+            <p>
+              It runs fully locally with Ollama (no paid API keys, documents never leave the host), ships
+              as a browser UI + REST API with OpenAPI docs, and treats evaluation as a first-class feature:
+              a 36-case golden set, 37 labelled router cases and deterministic scoring on two local models.
+            </p>
+          </div>
+          <div class="glance">
+            <h3>At a glance</h3>
+            <dl>
+              <dt>Role</dt><dd>Solo build — architecture, backend, UI, tests, docs, CI</dd>
+              <dt>Stack</dt><dd>Python · FastAPI · Ollama (qwen3:4b) · jev / TypeSafe System One · vanilla JS · Playwright · pytest · GitHub Actions</dd>
+              <dt>Evidence</dt><dd>147 tests · 62/62 enterprise E2E · 17/17 dev E2E · 37/37 router cases · 97.2% golden set</dd>
+              <dt>License</dt><dd>MIT · public repo · CI passing</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="cards-4">
+          <article class="fcard reveal">
+            <span class="num">01</span>
+            <h3>Grounded answers, cited sources</h3>
+            <p>Hybrid BM25 + TF-IDF retrieval fused with Reciprocal Rank Fusion (top-5), a strict grounding prompt, and citation markers parsed and validated against the numbered sources. Unsupported questions are refused with zero citations.</p>
+          </article>
+          <article class="fcard reveal">
+            <span class="num">02</span>
+            <h3>jev router with offline fallback</h3>
+            <p><code>app/jev/router.jev</code> asks TypeSafe System One for intent + injection probability. Without <code>TYPESAFE_API_KEY</code> (or if the CLI fails) deterministic local rules with the same answer shape take over — so the product never depends on a vendor being reachable.</p>
+          </article>
+          <article class="fcard reveal">
+            <span class="num">03</span>
+            <h3>Guardrails in layers</h3>
+            <p>Router + regex injection block before retrieval, a low-coverage refusal gate, untrusted-source framing in the system prompt, and forbidden-output checks. Tested with an embedded injection trap inside a retrieved document and adversarial cases.</p>
+          </article>
+          <article class="fcard reveal">
+            <span class="num">04</span>
+            <h3>Enterprise control plane</h3>
+            <p>API-key auth + admin separation, sliding-window rate limiting (429 + Retry-After), strict CSP/security headers, request IDs, structured JSON logs, privacy-preserving audit &amp; feedback, readiness/metrics endpoints, hardened uploads and OpenAPI docs.</p>
+          </article>
+        </div>
+
+        <figure class="demo-frame reveal" id="demo">
+          <div class="demo-bar" aria-hidden="true">
+            <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
+            <span class="demo-label">askmydocs-demo.mp4 — 60 seconds, real local qwen3:4b-instruct</span>
+          </div>
+          <video controls preload="none" playsinline poster="assets/askmydocs-demo-poster.png" width="1280" height="720" aria-label="AskMyDocs 60-second product demo">
+            <source src="assets/askmydocs-demo.mp4" type="video/mp4">
+            <img src="assets/askmydocs-demo.gif" alt="AskMyDocs demo: grounded answer with citation, feedback, jev-routed document list, prompt injection blocked, refusal, upload and answer.">
+          </video>
+        </figure>
+        <p class="section-lede" style="margin-top:12px; font-size:.9rem;">Demo: grounded <strong>$49</strong> answer with citation and 👍 feedback → jev-routed document list (no LLM call) → prompt injection blocked → refusal → upload a document and get a cited answer (<strong>ZEBRA-42 [1]</strong>) from it.</p>
+
+        <div class="gallery">
+          <figure class="reveal">
+            <img src="assets/askmydocs-answer.png" alt="AskMyDocs screenshot: grounded answer showing The Growth plan costs $49 per agent per month on annual billing with citation 1 to 02-pricing-and-billing.md, route metadata and feedback buttons." loading="lazy" width="1440" height="1100">
+            <figcaption>Grounded answer · numbered citation · route metadata · feedback</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="assets/askmydocs-doclist.png" alt="AskMyDocs screenshot: the question 'what documents reside here?' answered by the router with a list of the 7 loaded documents and a GUIDE tag." loading="lazy" width="1440" height="1100">
+            <figcaption>Guide intent — “what documents reside here?” routed without an LLM call</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="assets/askmydocs-overview.png" alt="AskMyDocs screenshot: summary of the corpus with multiple citations across the seven documents." loading="lazy" width="1440" height="1100">
+            <figcaption>Overview — one chunk per document, multi-source citations</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="assets/askmydocs-guardrail.png" alt="AskMyDocs screenshot: a prompt-injection attempt flagged and blocked with a Guardrail badge and no leaked system prompt." loading="lazy" width="1440" height="1100">
+            <figcaption>Prompt injection blocked via router + guardrails</figcaption>
+          </figure>
+        </div>
+
+        <div class="link-row reveal">
+          <a class="pill-link strong" href="https://github.com/Mduduzi-Ndlovu1/askmydocs" target="_blank" rel="noopener">GitHub repository ↗</a>
+          <a class="pill-link" href="https://github.com/Mduduzi-Ndlovu1/askmydocs/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study</a>
+          <a class="pill-link" href="https://github.com/Mduduzi-Ndlovu1/askmydocs/blob/main/docs/EVAL-REPORT.md" target="_blank" rel="noopener">Evaluation report</a>
+          <a class="pill-link" href="https://github.com/Mduduzi-Ndlovu1/askmydocs/blob/main/docs/ENTERPRISE.md" target="_blank" rel="noopener">Enterprise guide</a>
+          <a class="pill-link" href="https://github.com/Mduduzi-Ndlovu1/askmydocs/blob/main/docs/PRODUCTION-READINESS-REPORT.md" target="_blank" rel="noopener">Production readiness</a>
+        </div>
+
+        <p class="honesty reveal">
+          <strong>What I'm not claiming.</strong> TypeSafe live calls and the Docker build were not executed in my
+          environment (no <code>TYPESAFE_API_KEY</code>, no Docker) — the README and readiness report say so plainly.
+          The local 4B model is measured, not exaggerated: 35/36 on the golden set, with one honest
+          over-literal refusal documented. Everything else — tests, E2E, evaluation — is reproducible from the repo.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ OTHER WORK -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">02 — More selected work</p>
+          <h2>Other things I've shipped</h2>
+          <p class="section-lede">Product engineering across web apps, PWAs and browser extensions — live links where they exist.</p>
+        </div>
+        <div class="other-grid">
+          <article class="pcard reveal">
+            <span class="pnum">01</span>
+            <h3>Tastemap</h3>
+            <p>Full-stack restaurant tracking and ranking app with head-to-head ranking, a social graph (follow, feed, likes &amp; comments), freemium usage limits and PWA support for home-screen install.</p>
+            <div class="stack"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Clerk</span></div>
+            <div class="pcard-links">
+              <a href="https://tastemap-pi.vercel.app" target="_blank" rel="noopener">Live app ↗</a>
+              <a href="https://github.com/Mduduzi-Ndlovu1/tastemap" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </article>
+          <article class="pcard reveal">
+            <span class="pnum">02</span>
+            <h3>Gradient</h3>
+            <p>Micromobility route planner that scores climbs, braking and range — built as an offline-capable progressive web app.</p>
+            <div class="stack"><span class="tag">PWA</span><span class="tag">Routing</span><span class="tag">Offline-first</span><span class="tag">JavaScript</span></div>
+            <div class="pcard-links">
+              <a href="https://github.com/Mduduzi-Ndlovu1/gradient" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </article>
+          <article class="pcard reveal">
+            <span class="pnum">03</span>
+            <h3>Responsible Gaming</h3>
+            <p>Chrome extension for responsible gaming practices: budget limits, spending tracking and quick access to support resources.</p>
+            <div class="stack"><span class="tag">TypeScript</span><span class="tag">Chrome Extension</span><span class="tag">Budgeting</span></div>
+            <div class="pcard-links">
+              <a href="https://github.com/Mduduzi-Ndlovu1/responsible-gaming" target="_blank" rel="noopener">Code ↗</a>
+              <a href="https://github.com/Mduduzi-Ndlovu1?tab=repositories" target="_blank" rel="noopener">More on GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">03 — Experience &amp; education</p>
+          <h2>2+ years of shipping production software</h2>
+        </div>
+        <div class="two-col">
+          <div class="reveal">
+            <article class="job">
+              <div class="job-top">
+                <h3>Junior Full-Stack Engineer</h3>
+                <span class="dates">Jun 2025 — Present</span>
+              </div>
+              <div class="org">TouchFoundry · Cape Town, South Africa</div>
+              <ul>
+                <li>Develop production web platforms and internal tools for clients across industries with React, Next.js, TypeScript and Node.js, from scoping through deployment.</li>
+                <li>Integrate REST APIs, GraphQL endpoints and headless CMS platforms to deliver client-ready functionality on schedule.</li>
+                <li>Apply code review and automated testing to keep client platforms stable as features ship.</li>
+              </ul>
+            </article>
+            <article class="job">
+              <div class="job-top">
+                <h3>Independent Full-Stack Developer <span style="font-weight:400; color:var(--muted);">(Freelance)</span></h3>
+                <span class="dates">Dec 2024 — May 2025</span>
+              </div>
+              <div class="org">Self-employed · Remote</div>
+              <ul>
+                <li>Delivered frontend and backend features for independent clients on a project basis, owning scoping through delivery without a team structure.</li>
+              </ul>
+            </article>
+            <article class="job">
+              <div class="job-top">
+                <h3>Junior Full-Stack Developer <span style="font-weight:400; color:var(--muted);">(Internship)</span></h3>
+                <span class="dates">Sep 2023 — Nov 2024</span>
+              </div>
+              <div class="org">WebStreams · Johannesburg, South Africa</div>
+              <ul>
+                <li>Built and shipped multiple client web applications end to end using React, Node.js and MongoDB.</li>
+                <li>Designed RESTful APIs and integrated third-party services, including payment gateways and JWT/OAuth authentication.</li>
+                <li>Applied TDD and CI/CD pipelines within an Agile/Scrum team (stand-ups, sprint planning, retrospectives).</li>
+              </ul>
+            </article>
+            <article class="job">
+              <div class="job-top">
+                <h3>Quality Assurance Specialist</h3>
+                <span class="dates">Nov 2022 — Apr 2023</span>
+              </div>
+              <div class="org">Spider Orchid · Johannesburg, South Africa</div>
+              <ul>
+                <li>Reviewed agent calls and verified data accuracy across approved leads — a foundation in data integrity and quality standards.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="reveal">
+            <div class="edu-card">
+              <h3>BSc, Computer Science &amp; Information Systems</h3>
+              <div class="org">Rhodes University</div>
+              <div class="dates">2018 — 2022</div>
+            </div>
+            <div class="edu-card">
+              <h3>The Complete 2023 Web Development Bootcamp</h3>
+              <div class="org">Udemy</div>
+              <div class="dates">Certificate</div>
+            </div>
+            <div class="side-note">
+              <h3>How I work</h3>
+              <ul>
+                <li><strong>Measure, don't claim.</strong> AskMyDocs ships with a golden set, deterministic scoring and E2E suites that prove behaviour.</li>
+                <li><strong>Fail safe.</strong> External services are optional; local fallbacks and explicit refusals beat silent guesses.</li>
+                <li><strong>Own it end to end.</strong> Scoping, build, tests, docs, CI and deployment.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ TOOLKIT -->
+    <section class="section" id="toolkit">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">04 — Toolkit</p>
+          <h2>Tools I reach for</h2>
+        </div>
+        <div class="skill-grid reveal">
+          <div class="skill-card">
+            <h3>Languages</h3>
+            <div class="chips"><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Python</span><span class="chip">HTML5</span><span class="chip">CSS3</span></div>
+          </div>
+          <div class="skill-card">
+            <h3>Backend</h3>
+            <div class="chips"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">NestJS</span><span class="chip">FastAPI</span><span class="chip">REST APIs</span><span class="chip">GraphQL</span></div>
+          </div>
+          <div class="skill-card">
+            <h3>Frontend</h3>
+            <div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Redux</span><span class="chip">Tailwind CSS</span><span class="chip">Framer Motion</span><span class="chip">GSAP</span><span class="chip">Three.js</span></div>
+          </div>
+          <div class="skill-card">
+            <h3>Data</h3>
+            <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span><span class="chip">Firebase</span><span class="chip">Prisma</span></div>
+          </div>
+          <div class="skill-card">
+            <h3>DevOps &amp; practice</h3>
+            <div class="chips"><span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">Vercel</span><span class="chip">CI/CD</span><span class="chip">TDD</span><span class="chip">Agile / Scrum</span><span class="chip">Code review</span></div>
+          </div>
+          <div class="skill-card">
+            <h3>AI &amp; evaluation</h3>
+            <div class="chips"><span class="chip">Ollama / local LLMs</span><span class="chip">RAG</span><span class="chip">BM25 · TF-IDF · RRF</span><span class="chip">Prompt-injection defence</span><span class="chip">jev · TypeSafe System One</span><span class="chip">pytest</span><span class="chip">Playwright</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ CONTACT -->
+    <section class="wrap" id="contact">
+      <div class="contact-band reveal">
+        <div>
+          <p class="kicker">05 — Contact</p>
+          <h2>Let's build something that holds up in production.</h2>
+          <p>
+            I'm open to full-stack and applied-AI engineering roles — remote, or on-site in Gauteng.
+            I reply quickly, and a full CV is available on request.
+          </p>
+          <div class="contact-meta">
+            <span>Durban, KwaZulu-Natal</span>
+            <span>Available remotely</span>
+            <span>Willing to relocate to Gauteng</span>
+          </div>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:Mduduzindlovu02@gmail.com"><span>Mduduzindlovu02@gmail.com</span><span>Email ↗</span></a>
+          <a href="https://github.com/Mduduzi-Ndlovu1" target="_blank" rel="noopener"><span>github.com/Mduduzi-Ndlovu1</span><span>GitHub ↗</span></a>
+          <a href="https://www.linkedin.com/in/mduduzi-ndlovu" target="_blank" rel="noopener"><span>linkedin.com/in/mduduzi-ndlovu</span><span>LinkedIn ↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Mduduzi Ndlovu · Full-Stack &amp; Applied AI Engineer</span>
+      <span>Built with plain HTML, CSS &amp; a little JavaScript · <a href="https://github.com/Mduduzi-Ndlovu1/Mduduzi-Ndlovu1.github.io" target="_blank" rel="noopener">source on GitHub ↗</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var nav = document.getElementById("nav");
+      var btn = document.getElementById("menuBtn");
+      if (btn && nav) {
+        btn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        document.querySelectorAll("#navLinks a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            nav.classList.remove("open");
+            btn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+      var year = document.getElementById("year");
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      var items = document.querySelectorAll(".reveal");
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce || !("IntersectionObserver" in window)) {
+        items.forEach(function (el) { el.classList.add("in"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        items.forEach(function (el) { io.observe(el); });
+      }
+    })();
+  </script>
+</body>
+</html>
