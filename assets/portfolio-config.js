@@ -8,7 +8,7 @@
  *
  * MODE B (live hosted demo â€” flip-on switch):
  *   Set liveApiUrl to the deployed AskMyDocs demo backend (https, no trailing slash), e.g.
- *     liveApiUrl: "https://chosen-deutsch-every-mask.trycloudflare.com"
+ *     liveApiUrl: "https://demo.example.com"
  *   The widget then calls POST <liveApiUrl>/api/ask for every question, renders the live
  *   answer with citations, route metadata and feedback buttons, and automatically falls
  *   back to the precomputed answers if the backend is unreachable, slow or returns an error.
@@ -22,7 +22,7 @@
  *   Never put API keys in this file or anywhere in this static site.
  */
 window.ASKMYDOCS_CONFIG = {
-  liveApiUrl: "https://chosen-deutsch-every-mask.trycloudflare.com",
+  liveApiUrl: "https://aa532d66438d0f.app.lhr.life",
   askPath: "/api/ask",
   feedbackPath: "/api/feedback",
   timeoutMs: 60000,
