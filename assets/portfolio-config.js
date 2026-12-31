@@ -22,7 +22,7 @@
  *   Never put API keys in this file or anywhere in this static site.
  */
 window.ASKMYDOCS_CONFIG = {
-  liveApiUrl: "https://0c5a4a863db17a.app.lhr.life",
+  liveApiUrl: "https://948b9a9d2879e3.app.lhr.life",
   askPath: "/api/ask",
   feedbackPath: "/api/feedback",
   timeoutMs: 60000,
