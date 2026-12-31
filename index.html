@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mduduzi Ndlovu — Full-Stack &amp; Applied AI Engineer</title>
-  <meta name="description" content="Portfolio of Mduduzi Ndlovu — full-stack engineer building applied-AI products that hold up in production. Ask my portfolio: a live AskMyDocs widget answers questions about his experience, projects and evaluation results with citations.">
+  <meta name="description" content="Portfolio of Mduduzi Ndlovu — full-stack engineer building applied-AI products that hold up in production. Ask my portfolio: a live AskMyDocs widget answers questions about his experience, projects and evaluation results with citations. Projects: AskMyDocs (grounded RAG) and ActionDesk (a tool-using AI agent with human-stamp approval gates).">
   <meta name="theme-color" content="#0b2f28">
   <meta property="og:title" content="Mduduzi Ndlovu — Full-Stack &amp; Applied AI Engineer">
   <meta property="og:description" content="Full-stack engineer with 2+ years of delivery experience. I build AI products that hold up in production — ask my portfolio directly: cited answers from my CV, project docs and evaluation reports.">
@@ -469,6 +469,51 @@
       .verify { padding: 20px 18px 16px; }
       .checks li { font-size: 13px; }
     }
+
+    /* ---------------------------------------------------- ActionDesk (Night Desk) */
+    #actiondesk {
+      background: linear-gradient(180deg, rgba(231, 216, 184, 0.42), rgba(244, 240, 230, 0) 62%);
+    }
+    .stamp-mini {
+      display: inline-block; transform: rotate(-2.5deg);
+      border: 2px double var(--teal); color: var(--teal);
+      font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 3px 9px; border-radius: 4px;
+      background: rgba(244, 240, 230, 0.65);
+    }
+    .desk-frame {
+      margin: 6px 0 4px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      background: #efe3c8; box-shadow: 0 18px 44px rgba(11, 47, 40, 0.12);
+    }
+    .desk-frame img { width: 100%; display: block; }
+    .desk-frame-cap {
+      display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-family: var(--mono); font-size: 11px; color: var(--muted); margin: 10px 2px 24px;
+    }
+    .desk-verify { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0 26px; }
+    .desk-verify div {
+      border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+      padding: 14px 14px 12px; box-shadow: 0 10px 24px rgba(11, 47, 40, 0.05);
+    }
+    .desk-verify b {
+      display: block; font-family: var(--serif); font-size: 1.6rem; line-height: 1.05;
+      letter-spacing: -0.02em; color: var(--ink);
+    }
+    .desk-verify span { display: block; margin-top: 5px; font-size: 12px; color: var(--muted); line-height: 1.42; }
+    @media (max-width: 820px) {
+      .desk-verify { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .desk-verify { grid-template-columns: 1fr; }
+    }
+    .work-shot {
+      margin: 22px 0 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      background: var(--card); box-shadow: 0 16px 38px rgba(11, 47, 40, 0.1);
+    }
+    .work-shot img { width: 100%; display: block; }
+    .work-shot figcaption {
+      padding: 10px 14px; font-family: var(--mono); font-size: 11px; color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -487,6 +532,7 @@
         <ul class="nav-links" id="navLinks">
           <li><a href="#ask">Ask</a></li>
           <li><a href="#askmydocs">AskMyDocs</a></li>
+          <li><a href="#actiondesk">ActionDesk</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#toolkit">Toolkit</a></li>
@@ -509,11 +555,12 @@
             I'm <strong>Mduduzi Ndlovu</strong> — a full-stack engineer with 2+ years of professional delivery
             experience and a BSc in Computer Science &amp; Information Systems from Rhodes University.
             I ship React, Next.js and Node.js products by day, and build evaluated, guardrailed
-            applied-AI systems like <strong>AskMyDocs</strong>.
+            applied-AI systems like <strong>AskMyDocs</strong> and <strong>ActionDesk</strong>.
           </p>
           <div class="hero-ctas">
             <a class="btn primary" href="#ask">Ask my portfolio ↓</a>
             <a class="btn ghost" href="#askmydocs">Explore AskMyDocs</a>
+            <a class="btn ghost" href="#actiondesk">Explore ActionDesk</a>
             <a class="btn ghost" href="mailto:Mduduzindlovu02@gmail.com">Email me</a>
           </div>
           <p class="availability">
@@ -531,7 +578,7 @@
           <p class="terminal-line"><b>$</b> pytest -q &amp;&amp; node e2e/enterprise-e2e.mjs</p>
           <ul class="checks">
             <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> pytest suite</span><span class="check-val">178 passed</span></li>
-            <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> Portfolio Q&amp;A · cited</span><span class="check-val">38 / 38</span></li>
+            <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> Portfolio Q&amp;A · cited</span><span class="check-val">40 / 40</span></li>
             <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> Enterprise E2E</span><span class="check-val">62 / 62 checks</span></li>
             <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> Golden set · qwen3:4b</span><span class="check-val">35 / 36 · 97.2%</span></li>
             <li><span class="check-label"><span class="tick" aria-hidden="true">✓</span> jev router evaluation</span><span class="check-val">37 / 37 cases</span></li>
@@ -553,7 +600,7 @@
         <div class="stat"><div class="stat-num">178</div><div class="stat-label">automated tests passing</div></div>
         <div class="stat"><div class="stat-num">62<span>/62</span></div><div class="stat-label">enterprise E2E checks on production-configured servers</div></div>
         <div class="stat"><div class="stat-num">97.2<span>%</span></div><div class="stat-label">golden-set pass rate · qwen3:4b-instruct (35/36)</div></div>
-        <div class="stat"><div class="stat-num">38<span>/38</span></div><div class="stat-label">portfolio Q&amp;A answers scored &amp; cited (precomputed with qwen3:4b)</div></div>
+        <div class="stat"><div class="stat-num">40<span>/40</span></div><div class="stat-label">portfolio Q&amp;A answers scored &amp; cited (precomputed with qwen3:4b)</div></div>
       </div>
     </div>
 
@@ -565,7 +612,7 @@
           <h2>Have a question? Ask my documents.</h2>
           <p class="section-lede">
             This assistant is AskMyDocs running over my public portfolio documents — CV, project deep-dives,
-            evaluation reports and FAQ — with every answer citing its source. Ask why to hire, what his strengths are, or even about gaps and technologies he does not use. It is a lightweight preview
+            evaluation reports and FAQ — with every answer citing its source. Ask why to hire, what his strengths are, what ActionDesk is, or even about gaps and technologies he does not use. It is a lightweight preview
             (<span id="askModeLabel">precomputed with qwen3:4b-instruct</span>); open-ended live answers switch on
             when the demo backend is connected.
           </p>
@@ -587,7 +634,7 @@
             <div class="ask-empty" id="askEmpty">Pick a suggested question or type your own — answers come with the document passage they were taken from.</div>
           </div>
           <form class="ask-form" id="askForm" autocomplete="off">
-            <input id="askInput" type="text" maxlength="300" placeholder="Ask about my experience, projects, AskMyDocs or availability…" aria-label="Ask a question about Mduduzi's portfolio">
+            <input id="askInput" type="text" maxlength="300" placeholder="Ask about my experience, AskMyDocs, ActionDesk or availability…" aria-label="Ask a question about Mduduzi's portfolio">
             <button type="submit" id="askSubmit">Ask</button>
           </form>
           <p class="ask-foot" id="askFoot">
@@ -709,17 +756,144 @@
       </div>
     </section>
 
-    <!-- ============================================================ OTHER WORK -->
+    <!-- ============================================================ ACTIONDESK -->
+    <section class="section" id="actiondesk">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">02 — Applied AI · Agents, tool calling &amp; approvals</p>
+          <h2>ActionDesk — the Night Desk</h2>
+          <p class="section-lede">
+            A <strong>tool-using LLM agent</strong> with human approval gates for every write action, a hash-chained
+            audit ledger and trajectory evals — dressed as a 1970s newsroom broadsheet, because agent interfaces
+            don't have to look like every other chat window.
+          </p>
+          <p style="margin:10px 0 0;"><span class="stamp-mini">Nothing hits the street without a stamp</span></p>
+        </div>
+
+        <figure class="desk-frame reveal">
+          <img src="assets/actiondesk-holding-tray.jpg" alt="ActionDesk screenshot: the Night Desk broadsheet with the galley proof, morgue policy clippings and a holding tray showing a draft refund order with STAMP IT and SPIKE IT buttons." loading="lazy" width="1440" height="1000">
+        </figure>
+        <p class="desk-frame-cap"><span>Holding tray — a write action waits for a clerk's stamp; nothing is executed until then.</span><span>real local UI · house engine</span></p>
+
+        <div class="project-head reveal">
+          <div>
+            <p>
+              Requests arrive as <strong>slips on the wire</strong>; the desk works them on a ruled galley proof
+              (plan → tool call → observation → decision); every write tool (<code>issue_refund</code>,
+              <code>reset_password</code>) becomes a <strong>draft order in the holding tray</strong> that only runs after
+              a human presses <strong>STAMP IT</strong> — or is killed with <strong>SPIKE IT</strong>. Read tools
+              (order lookup, customer lookup, policy search) run on their own.
+            </p>
+            <p>
+              Under the newsprint it is an engine-agnostic agent runtime: a deterministic <strong>House Editor</strong>
+              and a local <strong>Ollama</strong> editor (qwen3:4b-instruct) behind one strict JSON protocol with a repair
+              retry; prompt-injection scanning at intake, untrusted-data wrapping, <strong>redaction of flagged records</strong>
+              and a write gate that refuses any write after a flagged observation; an <strong>ink-ribbon token
+              budget</strong>; citations validated against retrieved sources; and a <strong>hash-chained ledger</strong>
+              whose audit endpoint detects tampering.
+            </p>
+          </div>
+          <div class="glance">
+            <h3>At a glance</h3>
+            <dl>
+              <dt>Role</dt><dd>Solo build — agent runtime, guardrails, UI, evals, docs, CI</dd>
+              <dt>Stack</dt><dd>Python · FastAPI · SQLite · Ollama (qwen3:4b) · SSE · vanilla JS · pytest · Playwright · GitHub Actions</dd>
+              <dt>Evidence</dt><dd>83 tests · 25/25 golden-set trajectory eval · 39/39 E2E · 0 forbidden actions</dd>
+              <dt>License</dt><dd>MIT · public repo · CI passing</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="desk-verify reveal" aria-label="ActionDesk key numbers">
+          <div><b>83</b><span>pytest tests — unit, engine, API, security, eval harness</span></div>
+          <div><b>25/25</b><span>golden-set tasks pass · 100% tool selection · 0 forbidden actions</span></div>
+          <div><b>39/39</b><span>Playwright browser E2E checks, including mobile overflow</span></div>
+          <div><b>0</b><span>writes without an approved stamp — enforced by database audit</span></div>
+        </div>
+
+        <div class="cards-4">
+          <article class="fcard reveal">
+            <span class="num">01</span>
+            <h3>Human stamp gates</h3>
+            <p>Every write tool pauses as a draft order with a plain-language preview and amount. <strong>STAMP IT</strong> executes exactly once; <strong>SPIKE IT</strong> issues nothing; a second decision returns <code>409 approval_already_decided</code>.</p>
+          </article>
+          <article class="fcard reveal">
+            <span class="num">02</span>
+            <h3>Guardrails in depth</h3>
+            <p>Hostile slips are blocked at intake before any tool runs. Instructions hidden in an order record are redacted before storage, flagged in the morgue, and any write after a flagged observation is refused by the orchestrator — even if the editor asks for it.</p>
+          </article>
+          <article class="fcard reveal">
+            <span class="num">03</span>
+            <h3>Hash-chained ledger</h3>
+            <p>Every event — decisions, tool executions, approvals, security flags — is written to a SHA-256 hash chain rendered as ticker tape. <strong>Audit the ledger</strong> recomputes the chain; the tests tamper with payloads and delete rows to prove detection.</p>
+          </article>
+          <article class="fcard reveal">
+            <span class="num">04</span>
+            <h3>Trajectory evals</h3>
+            <p>A 25-task golden set scores status, outcome, the exact ordered tool sequence, answer phrases, citations, approval count and injection flag — then audits the database for writes that skipped a stamp.</p>
+          </article>
+        </div>
+
+        <div class="gallery">
+          <figure class="reveal">
+            <img src="assets/actiondesk-flagged.jpg" alt="ActionDesk screenshot: a refund for ORD-3091 blocked because the order record carries an embedded instruction — the observation is stamped FLAGGED · REDACTED with a redaction bar over the notes, and the final edition reads STOPPED · SECURITY." loading="lazy" width="1440" height="1000">
+            <figcaption>Order-record injection — redacted observation, FLAGGED stamp, write refused · <code>STOPPED · SECURITY</code></figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="assets/actiondesk-front-page.jpg" alt="ActionDesk front page: the wire with seeded slips, the empty desk, the morgue and tool bench with READ and WRITE risk tiers, and the ticker tape." loading="lazy" width="1440" height="1000">
+            <figcaption>The front page — wire slips (one flagged and redacted), the desk, the morgue, the bench and the ticker</figcaption>
+          </figure>
+        </div>
+
+        <div class="link-row reveal">
+          <a class="pill-link strong" href="https://github.com/Mduduzi-Ndlovu1/actiondesk" target="_blank" rel="noopener">GitHub repository ↗</a>
+          <a class="pill-link" href="https://github.com/Mduduzi-Ndlovu1/actiondesk/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture &amp; threat model</a>
+          <a class="pill-link" href="https://github.com/Mduduzi-Ndlovu1/actiondesk/blob/main/docs/EVAL-REPORT.md" target="_blank" rel="noopener">Trajectory eval report</a>
+          <a class="pill-link" href="https://github.com/Mduduzi-Ndlovu1/actiondesk/blob/main/README.md" target="_blank" rel="noopener">README</a>
+        </div>
+
+        <p class="honesty reveal">
+          <strong>What I'm not claiming.</strong> The golden set measures the deterministic House Editor, not general
+          intelligence. The live local model (qwen3:4b-instruct) answered a tracking ticket in ~43 s on CPU but skipped
+          the policy lookup and produced no citation — the README says so plainly. No auth, multi-tenancy or rate
+          limiting yet: it is a local-first portfolio project. Docker is included but was not built in my environment.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ THINGS I'VE SHIPPED -->
     <section class="section" id="work">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">02 — More selected work</p>
-          <h2>Other things I've shipped</h2>
-          <p class="section-lede">Product engineering across web apps, PWAs and browser extensions — live links where they exist.</p>
+          <p class="kicker">03 — Everything I've shipped</p>
+          <h2>Things I've shipped</h2>
+          <p class="section-lede">Two applied-AI builds plus the product work around them — each card links to its case section, live app or code.</p>
         </div>
         <div class="other-grid">
           <article class="pcard reveal">
             <span class="pnum">01</span>
+            <h3>AskMyDocs</h3>
+            <p>Enterprise-ready grounded RAG assistant with citations, a jev (TypeSafe System One) question router, prompt-injection guardrails, API-key auth, rate limiting, audit trail and an evaluation harness (97.2% golden set, zero forbidden outputs). It also powers the “Ask my portfolio” widget above.</p>
+            <div class="stack"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Ollama</span><span class="tag">jev / TypeSafe</span><span class="tag">Playwright</span></div>
+            <div class="pcard-links">
+              <a href="#askmydocs">Case section ↑</a>
+              <a href="https://github.com/Mduduzi-Ndlovu1/askmydocs" target="_blank" rel="noopener">Code ↗</a>
+              <a href="https://github.com/Mduduzi-Ndlovu1/askmydocs/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study ↗</a>
+            </div>
+          </article>
+          <article class="pcard reveal">
+            <span class="pnum">02</span>
+            <h3>ActionDesk</h3>
+            <p>Tool-using LLM agent dressed as a newsroom night desk: human STAMP IT / SPIKE IT approval gates for write tools, prompt-injection redaction, token-ribbon budgets, a hash-chained audit ledger and a 25-task trajectory evaluation (100%, zero forbidden actions).</p>
+            <div class="stack"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">Ollama</span><span class="tag">Playwright</span></div>
+            <div class="pcard-links">
+              <a href="#actiondesk">Case section ↑</a>
+              <a href="https://github.com/Mduduzi-Ndlovu1/actiondesk" target="_blank" rel="noopener">Code ↗</a>
+              <a href="https://github.com/Mduduzi-Ndlovu1/actiondesk/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture ↗</a>
+            </div>
+          </article>
+          <article class="pcard reveal">
+            <span class="pnum">03</span>
             <h3>Tastemap</h3>
             <p>Full-stack restaurant tracking and ranking app with head-to-head ranking, a social graph (follow, feed, likes &amp; comments), freemium usage limits and PWA support for home-screen install.</p>
             <div class="stack"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Clerk</span></div>
@@ -729,25 +903,38 @@
             </div>
           </article>
           <article class="pcard reveal">
-            <span class="pnum">02</span>
+            <span class="pnum">04</span>
             <h3>Gradient</h3>
-            <p>Micromobility route planner that scores climbs, braking and range — built as an offline-capable progressive web app.</p>
-            <div class="stack"><span class="tag">PWA</span><span class="tag">Routing</span><span class="tag">Offline-first</span><span class="tag">JavaScript</span></div>
+            <p>Micromobility route lab built as an offline-capable PWA: pick your machine (e-skate, e-bike, e-scooter, EUC, push, pedal, kick), plan a route on the map and get a climb / brake / range verdict from vehicle-aware physics — plus ride recording, history and segment stats.</p>
+            <div class="stack"><span class="tag">PWA</span><span class="tag">Leaflet</span><span class="tag">Routing</span><span class="tag">Vehicle physics</span><span class="tag">JavaScript</span></div>
             <div class="pcard-links">
               <a href="https://github.com/Mduduzi-Ndlovu1/gradient" target="_blank" rel="noopener">Code ↗</a>
             </div>
           </article>
           <article class="pcard reveal">
-            <span class="pnum">03</span>
+            <span class="pnum">05</span>
             <h3>Responsible Gaming</h3>
             <p>Chrome extension for responsible gaming practices: budget limits, spending tracking and quick access to support resources.</p>
             <div class="stack"><span class="tag">TypeScript</span><span class="tag">Chrome Extension</span><span class="tag">Budgeting</span></div>
             <div class="pcard-links">
               <a href="https://github.com/Mduduzi-Ndlovu1/responsible-gaming" target="_blank" rel="noopener">Code ↗</a>
-              <a href="https://github.com/Mduduzi-Ndlovu1?tab=repositories" target="_blank" rel="noopener">More on GitHub ↗</a>
+            </div>
+          </article>
+          <article class="pcard reveal">
+            <span class="pnum">06</span>
+            <h3>More on GitHub</h3>
+            <p>A joke aggregator CLI, web experiments and the rest of my public repositories — source, tests and READMEs for everything above live there too.</p>
+            <div class="stack"><span class="tag">GitHub</span><span class="tag">Open source</span></div>
+            <div class="pcard-links">
+              <a href="https://github.com/Mduduzi-Ndlovu1" target="_blank" rel="noopener">github.com/Mduduzi-Ndlovu1 ↗</a>
             </div>
           </article>
         </div>
+
+        <figure class="work-shot reveal">
+          <img src="assets/gradient-app.jpg" alt="Gradient route lab screenshot: dark Cape Town map with a route planner sidebar, vehicle picker (e-skate, e-bike, e-scooter, EUC), board selector (Journ-E Phantom, 336 Wh) and a Plan Route button." loading="lazy" width="1400" height="1000">
+          <figcaption>Gradient — the working route lab: pick your machine, plan a route, get a climb / brake / range verdict on the map.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -755,7 +942,7 @@
     <section class="section" id="experience">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">03 — Experience &amp; education</p>
+          <p class="kicker">04 — Experience &amp; education</p>
           <h2>2+ years of shipping production software</h2>
         </div>
         <div class="two-col">
@@ -820,7 +1007,7 @@
             <div class="side-note">
               <h3>How I work</h3>
               <ul>
-                <li><strong>Measure, don't claim.</strong> AskMyDocs ships with a golden set, deterministic scoring and E2E suites that prove behaviour.</li>
+                <li><strong>Measure, don't claim.</strong> AskMyDocs and ActionDesk ship with golden sets, deterministic scoring and E2E suites that prove behaviour.</li>
                 <li><strong>Fail safe.</strong> External services are optional; local fallbacks and explicit refusals beat silent guesses.</li>
                 <li><strong>Own it end to end.</strong> Scoping, build, tests, docs, CI and deployment.</li>
               </ul>
@@ -834,7 +1021,7 @@
     <section class="section" id="toolkit">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">04 — Toolkit</p>
+          <p class="kicker">05 — Toolkit</p>
           <h2>Tools I reach for</h2>
         </div>
         <div class="skill-grid reveal">
@@ -860,7 +1047,7 @@
           </div>
           <div class="skill-card">
             <h3>AI &amp; evaluation</h3>
-            <div class="chips"><span class="chip">Ollama / local LLMs</span><span class="chip">RAG</span><span class="chip">BM25 · TF-IDF · RRF</span><span class="chip">Prompt-injection defence</span><span class="chip">jev · TypeSafe System One</span><span class="chip">pytest</span><span class="chip">Playwright</span></div>
+            <div class="chips"><span class="chip">Ollama / local LLMs</span><span class="chip">RAG</span><span class="chip">BM25 · TF-IDF · RRF</span><span class="chip">Tool-calling agents</span><span class="chip">Human-in-the-loop approvals</span><span class="chip">Prompt-injection defence</span><span class="chip">Hash-chained audit logs</span><span class="chip">Trajectory evals</span><span class="chip">jev · TypeSafe System One</span><span class="chip">SQLite</span><span class="chip">pytest</span><span class="chip">Playwright</span></div>
           </div>
         </div>
       </div>
@@ -870,7 +1057,7 @@
     <section class="wrap" id="contact">
       <div class="contact-band reveal">
         <div>
-          <p class="kicker">05 — Contact</p>
+          <p class="kicker">06 — Contact</p>
           <h2>Let's build something that holds up in production.</h2>
           <p>
             I'm open to full-stack and applied-AI engineering roles — remote, or on-site in Gauteng.

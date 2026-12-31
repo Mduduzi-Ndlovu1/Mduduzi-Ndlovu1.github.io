@@ -4,14 +4,15 @@ Single-page portfolio for **Mduduzi Ndlovu**, Full-Stack & Applied AI Engineer, 
 GitHub Pages at **https://mduduzi-ndlovu1.github.io/**.
 
 - `index.html` — self-contained page (embedded CSS + minimal JS, no external fonts or CDNs)
-- `assets/` — screenshots, demo video/GIF and poster for the flagship **AskMyDocs** project
+- `assets/` — screenshots, demo video/GIF and poster for **AskMyDocs**; screenshots for **ActionDesk** (the Night Desk) and the working **Gradient** route lab
+- `index.html` also has an `#actiondesk` section (holding tray, guardrails, hash-chained ledger, trajectory evals, flagged-record gallery, honesty note) and a 6-card **Things I've shipped** grid (`#work`) covering AskMyDocs, ActionDesk, Tastemap, Gradient, Responsible Gaming and GitHub
 - `assets/portfolio-qa.json` — precomputed "Ask my portfolio" answers (generated with the
-  real AskMyDocs pipeline over `../askmydocs/portfolio-docs/`; 38 cited Q&A pairs including sales/objection questions)
+  real AskMyDocs pipeline over `../askmydocs/portfolio-docs/`; 40 cited Q&A pairs including ActionDesk, AI-agent and sales/objection questions)
 - `assets/portfolio-widget.js` — the **Ask my portfolio** widget (in-browser matching,
   citations, optional live AskMyDocs backend, automatic fallback, feedback)
 - `assets/portfolio-config.js` — **the Mode B switch**: set `liveApiUrl` to a deployed
   read-only AskMyDocs demo backend to turn on live answers (no other change needed)
-- Flagship source: **[Mduduzi-Ndlovu1/askmydocs](https://github.com/Mduduzi-Ndlovu1/askmydocs)** (MIT)
+- Flagship source: **[Mduduzi-Ndlovu1/askmydocs](https://github.com/Mduduzi-Ndlovu1/askmydocs)** (MIT) · **[Mduduzi-Ndlovu1/actiondesk](https://github.com/Mduduzi-Ndlovu1/actiondesk)** (MIT) · Gradient: **[Mduduzi-Ndlovu1/gradient](https://github.com/Mduduzi-Ndlovu1/gradient)**
 
 ## Ask my portfolio (AskMyDocs widget)
 
@@ -52,5 +53,7 @@ Assets for AskMyDocs come from `../askmydocs/docs/demo/` and `../askmydocs/docs/
 | `assets/askmydocs-doclist.png` | `askmydocs/docs/screenshots/09-enterprise-doc-list.png` |
 | `assets/askmydocs-overview.png` | `askmydocs/docs/screenshots/10-enterprise-overview.png` |
 | `assets/askmydocs-guardrail.png` | `askmydocs/docs/screenshots/11-enterprise-injection-blocked.png` |
+| `assets/actiondesk-holding-tray.jpg` · `actiondesk-flagged.jpg` · `actiondesk-front-page.jpg` | `actiondesk/docs/screenshots/` (re-shot from the Night Desk UI at 1440×1000, JPEG q84) |
+| `assets/gradient-app.jpg` | Gradient prototype `index.html` (`C:\Users\mdudu\Projects\gradient`, route lab at 1400×1000, JPEG q84) |
 
 No credentials or private data (phone, ID, date of birth) are stored in this repository.
