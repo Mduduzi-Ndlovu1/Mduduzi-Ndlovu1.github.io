@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mduduzi Ndlovu — Full-Stack &amp; Applied AI Engineer</title>
-  <meta name="description" content="Portfolio of Mduduzi Ndlovu — full-stack engineer building applied-AI products that hold up in production. Ask my portfolio: a live AskMyDocs widget answers questions about his experience, projects and evaluation results with citations. Projects: AskMyDocs (grounded RAG) and ActionDesk (a tool-using AI agent with human-stamp approval gates).">
+  <meta name="description" content="Portfolio of Mduduzi Ndlovu — full-stack engineer building applied-AI products that hold up in production. Ask my portfolio: a live AskMyDocs widget answers questions about his experience, projects and evaluation results with citations. Featured projects: AskMyDocs (grounded RAG), ActionDesk (a tool-using AI agent with human-stamp approval gates) and Gradient (a battery-physics e-skate route lab PWA).">
   <meta name="theme-color" content="#0b2f28">
   <meta property="og:title" content="Mduduzi Ndlovu — Full-Stack &amp; Applied AI Engineer">
   <meta property="og:description" content="Full-stack engineer with 2+ years of delivery experience. I build AI products that hold up in production — ask my portfolio directly: cited answers from my CV, project docs and evaluation reports.">
@@ -533,6 +533,7 @@
           <li><a href="#ask">Ask</a></li>
           <li><a href="#askmydocs">AskMyDocs</a></li>
           <li><a href="#actiondesk">ActionDesk</a></li>
+          <li><a href="#gradient">Gradient</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#toolkit">Toolkit</a></li>
@@ -555,12 +556,13 @@
             I'm <strong>Mduduzi Ndlovu</strong> — a full-stack engineer with 2+ years of professional delivery
             experience and a BSc in Computer Science &amp; Information Systems from Rhodes University.
             I ship React, Next.js and Node.js products by day, and build evaluated, guardrailed
-            applied-AI systems like <strong>AskMyDocs</strong> and <strong>ActionDesk</strong>.
+            applied-AI systems like <strong>AskMyDocs</strong> and <strong>ActionDesk</strong>, plus product experiments like <strong>Gradient</strong> — a physics-based e-skate route lab.
           </p>
           <div class="hero-ctas">
             <a class="btn primary" href="#ask">Ask my portfolio ↓</a>
             <a class="btn ghost" href="#askmydocs">Explore AskMyDocs</a>
             <a class="btn ghost" href="#actiondesk">Explore ActionDesk</a>
+            <a class="btn ghost" href="#gradient">Explore Gradient</a>
             <a class="btn ghost" href="mailto:Mduduzindlovu02@gmail.com">Email me</a>
           </div>
           <p class="availability">
@@ -861,39 +863,121 @@
       </div>
     </section>
 
-    <!-- ============================================================ THINGS I'VE SHIPPED -->
+    <!-- ============================================================ GRADIENT (FEATURED 03) -->
+    <section class="section" id="gradient">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">03 — Product engineering · Micromobility route lab</p>
+          <h2>Gradient — will my battery survive this hill?</h2>
+          <p class="section-lede">
+            A <strong>battery-physics route lab</strong> for electric skateboards, e-bikes, e-scooters, EUCs and
+            human-powered rides — built as an offline-capable PWA: pick your machine, plan a route on the map, and get
+            a <strong>climb / brake / range verdict</strong> before you ride.
+          </p>
+        </div>
+
+        <figure class="desk-frame reveal">
+          <img src="assets/gradient-route.jpg" alt="Gradient live app screenshot: the route from Sea Point to Cape Town Station drawn on a dark Cape Town map with gradient-coloured segments, the e-skate board selector (Journ-E Phantom, 336 Wh) and the plan sidebar." loading="lazy" width="1400" height="1000">
+        </figure>
+        <p class="desk-frame-cap"><span>Live route — Sea Point → Cape Town Station: 4.0 km, 74 m climb, 57 Wh, 20% of usable battery, verdict OK.</span><span><a href="https://mduduzi-ndlovu1.github.io/gradient/" target="_blank" rel="noopener">Open the live app ↗</a></span></p>
+
+        <div class="project-head reveal">
+          <div>
+            <p>
+              <strong>Pick your machine:</strong> e-skate, e-bike, e-scooter, EUC, push, pedal or kick — each with its own
+              drag, rolling resistance, drivetrain efficiency, usable battery and speed, plus dynamic board presets such
+              as the <em>Journ-E Phantom · 336 Wh</em>. Gradient routes your stops with OSRM, pulls elevation from
+              Open-Meteo, colours the route by gradient band and runs the same physics for climb limits, braking limits
+              and range — descent energy is zero-clamped, never credited.
+            </p>
+            <p>
+              It is a full product loop: Photon/Nominatim autocomplete and saved places, draw-a-route for shortcuts
+              routing won't find, <strong>live GPS tracking</strong> along the planned route, offline saved trips, ride
+              history, segments and stats. The service worker caches the app shell and terrain, but
+              <strong>never caches routing or geocoding</strong> — a cached route could hide a closed road. The physics
+              was later extracted into a shared <code>@gradient/engine</code> package with a regression oracle, and a
+              Vite/React + Fastify + Postgres monorepo lives in the same repository.
+            </p>
+          </div>
+          <div class="glance">
+            <h3>At a glance</h3>
+            <dl>
+              <dt>Role</dt><dd>Solo build — physics, UI, PWA, routing, tests, monorepo</dd>
+              <dt>Stack</dt><dd>Vanilla JS PWA · Leaflet / OpenStreetMap · OSRM · Photon / Nominatim · Open-Meteo · Service Worker · localStorage · React 19 / Vite / Fastify / Postgres monorepo</dd>
+              <dt>Evidence</dt><dd>Live app · 7 vehicle modes · 28/28 engine regression tests · 54 commits · offline-capable</dd>
+              <dt>Links</dt><dd><a href="https://mduduzi-ndlovu1.github.io/gradient/" target="_blank" rel="noopener">Live app ↗</a> · <a href="https://github.com/Mduduzi-Ndlovu1/gradient" target="_blank" rel="noopener">Code ↗</a></dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="desk-verify reveal" aria-label="Gradient key numbers">
+          <div><b>7</b><span>vehicle modes, each with its own physics and dynamic board presets</span></div>
+          <div><b>28/28</b><span>engine regression tests — physics oracle including an engine-parity gate</span></div>
+          <div><b>4.0 km</b><span>Sea Point → Cape Town Station: 74 m climb, 57 Wh, 20% of usable battery</span></div>
+          <div><b>0</b><span>routing or geocoding responses cached — by design, so a closed road can't hide</span></div>
+        </div>
+
+        <div class="cards-4">
+          <article class="fcard reveal">
+            <span class="num">01</span>
+            <h3>Physics that matches the hill</h3>
+            <p>Drag, rolling resistance, drivetrain efficiency, usable battery, climb-grade and braking limits per mode. Descent segments are zero-clamped — no optimistic regen credit. The regression oracle pins the numbers (flat 25 km/h = 14.5 Wh/km).</p>
+          </article>
+          <article class="fcard reveal">
+            <span class="num">02</span>
+            <h3>Route lab on a real map</h3>
+            <p>Multi-stop routes via OSRM, elevation from Open-Meteo, gradient-coloured segments, Photon/Nominatim autocomplete, saved places, a draw-a-route canvas for shortcuts routing won't find — and a one-glance OK / Caution / over-limit verdict.</p>
+          </article>
+          <article class="fcard reveal">
+            <span class="num">03</span>
+            <h3>Ride it live, keep the trip</h3>
+            <p>Start live tracking right after planning: the map follows you along the route, records the ride, saves the trip for offline viewing and builds history, segments and stats — with the South African legal note shown in-app.</p>
+          </article>
+          <article class="fcard reveal">
+            <span class="num">04</span>
+            <h3>Offline-first PWA</h3>
+            <p>Installable with a manifest and service worker: app shell and terrain tiles cache permanently, routing and geocoding always hit the network. The shared engine now powers a Vite/React, Fastify and Postgres monorepo in the same repo.</p>
+          </article>
+        </div>
+
+        <div class="gallery">
+          <figure class="reveal">
+            <img src="assets/gradient-picker.jpg" alt="Gradient onboarding screenshot: 'Pick your machine' with seven tiles — E-skate, E-bike, E-scooter, EUC / Onewheel, Push skate, Pedal bike and Kick scooter — over the Cape Town map." loading="lazy" width="1400" height="1000">
+            <figcaption>“Pick your machine” — each vehicle class tunes drag, rolling resistance, cruise speed and battery math.</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="assets/gradient-app.jpg" alt="Gradient planner screenshot: Sea Point and Cape Town Station stops, e-skate mode and Journ-E Phantom 336 Wh board in the route lab." loading="lazy" width="1400" height="1000">
+            <figcaption>The planner — stops, ride mode, board / powertrain, plan route, draw route or record live.</figcaption>
+          </figure>
+        </div>
+
+        <div class="link-row reveal">
+          <a class="pill-link strong" href="https://mduduzi-ndlovu1.github.io/gradient/" target="_blank" rel="noopener">Live app ↗</a>
+          <a class="pill-link" href="https://github.com/Mduduzi-Ndlovu1/gradient" target="_blank" rel="noopener">GitHub repository ↗</a>
+          <a class="pill-link" href="https://github.com/Mduduzi-Ndlovu1/gradient/blob/main/SPEC.md" target="_blank" rel="noopener">Physics spec</a>
+          <a class="pill-link" href="https://github.com/Mduduzi-Ndlovu1/gradient/tree/main/packages/engine" target="_blank" rel="noopener">Engine &amp; tests</a>
+        </div>
+
+        <p class="honesty reveal">
+          <strong>What it is — and what it isn't.</strong> The live page hosts the working single-file prototype. Routing
+          is not yet gradient-aware (OSRM returns the route and Gradient scores it; a custom GraphHopper profile is
+          specced in the repo), and the public OSM / Open-Meteo services are rate-limited. The Vite/React + Fastify +
+          Postgres monorepo with the shared engine lives in the same repository; the prototype stays the public demo.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ MORE THINGS I'VE SHIPPED -->
     <section class="section" id="work">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">03 — Everything I've shipped</p>
-          <h2>Things I've shipped</h2>
-          <p class="section-lede">Two applied-AI builds plus the product work around them — each card links to its case section, live app or code.</p>
+          <p class="kicker">04 — More things I've shipped</p>
+          <h2>More things I've shipped</h2>
+          <p class="section-lede">Beyond the three featured builds — a full-stack product, a browser extension and the rest of the public archive.</p>
         </div>
         <div class="other-grid">
           <article class="pcard reveal">
             <span class="pnum">01</span>
-            <h3>AskMyDocs</h3>
-            <p>Enterprise-ready grounded RAG assistant with citations, a jev (TypeSafe System One) question router, prompt-injection guardrails, API-key auth, rate limiting, audit trail and an evaluation harness (97.2% golden set, zero forbidden outputs). It also powers the “Ask my portfolio” widget above.</p>
-            <div class="stack"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Ollama</span><span class="tag">jev / TypeSafe</span><span class="tag">Playwright</span></div>
-            <div class="pcard-links">
-              <a href="#askmydocs">Case section ↑</a>
-              <a href="https://github.com/Mduduzi-Ndlovu1/askmydocs" target="_blank" rel="noopener">Code ↗</a>
-              <a href="https://github.com/Mduduzi-Ndlovu1/askmydocs/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study ↗</a>
-            </div>
-          </article>
-          <article class="pcard reveal">
-            <span class="pnum">02</span>
-            <h3>ActionDesk</h3>
-            <p>Tool-using LLM agent dressed as a newsroom night desk: human STAMP IT / SPIKE IT approval gates for write tools, prompt-injection redaction, token-ribbon budgets, a hash-chained audit ledger and a 25-task trajectory evaluation (100%, zero forbidden actions).</p>
-            <div class="stack"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">Ollama</span><span class="tag">Playwright</span></div>
-            <div class="pcard-links">
-              <a href="#actiondesk">Case section ↑</a>
-              <a href="https://github.com/Mduduzi-Ndlovu1/actiondesk" target="_blank" rel="noopener">Code ↗</a>
-              <a href="https://github.com/Mduduzi-Ndlovu1/actiondesk/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture ↗</a>
-            </div>
-          </article>
-          <article class="pcard reveal">
-            <span class="pnum">03</span>
             <h3>Tastemap</h3>
             <p>Full-stack restaurant tracking and ranking app with head-to-head ranking, a social graph (follow, feed, likes &amp; comments), freemium usage limits and PWA support for home-screen install.</p>
             <div class="stack"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Clerk</span></div>
@@ -903,16 +987,7 @@
             </div>
           </article>
           <article class="pcard reveal">
-            <span class="pnum">04</span>
-            <h3>Gradient</h3>
-            <p>Micromobility route lab built as an offline-capable PWA: pick your machine (e-skate, e-bike, e-scooter, EUC, push, pedal, kick), plan a route on the map and get a climb / brake / range verdict from vehicle-aware physics — plus ride recording, history and segment stats.</p>
-            <div class="stack"><span class="tag">PWA</span><span class="tag">Leaflet</span><span class="tag">Routing</span><span class="tag">Vehicle physics</span><span class="tag">JavaScript</span></div>
-            <div class="pcard-links">
-              <a href="https://github.com/Mduduzi-Ndlovu1/gradient" target="_blank" rel="noopener">Code ↗</a>
-            </div>
-          </article>
-          <article class="pcard reveal">
-            <span class="pnum">05</span>
+            <span class="pnum">02</span>
             <h3>Responsible Gaming</h3>
             <p>Chrome extension for responsible gaming practices: budget limits, spending tracking and quick access to support resources.</p>
             <div class="stack"><span class="tag">TypeScript</span><span class="tag">Chrome Extension</span><span class="tag">Budgeting</span></div>
@@ -921,7 +996,7 @@
             </div>
           </article>
           <article class="pcard reveal">
-            <span class="pnum">06</span>
+            <span class="pnum">03</span>
             <h3>More on GitHub</h3>
             <p>A joke aggregator CLI, web experiments and the rest of my public repositories — source, tests and READMEs for everything above live there too.</p>
             <div class="stack"><span class="tag">GitHub</span><span class="tag">Open source</span></div>
@@ -930,11 +1005,6 @@
             </div>
           </article>
         </div>
-
-        <figure class="work-shot reveal">
-          <img src="assets/gradient-app.jpg" alt="Gradient route lab screenshot: dark Cape Town map with a route planner sidebar, vehicle picker (e-skate, e-bike, e-scooter, EUC), board selector (Journ-E Phantom, 336 Wh) and a Plan Route button." loading="lazy" width="1400" height="1000">
-          <figcaption>Gradient — the working route lab: pick your machine, plan a route, get a climb / brake / range verdict on the map.</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -942,7 +1012,7 @@
     <section class="section" id="experience">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">04 — Experience &amp; education</p>
+          <p class="kicker">05 — Experience &amp; education</p>
           <h2>2+ years of shipping production software</h2>
         </div>
         <div class="two-col">
@@ -1021,7 +1091,7 @@
     <section class="section" id="toolkit">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">05 — Toolkit</p>
+          <p class="kicker">06 — Toolkit</p>
           <h2>Tools I reach for</h2>
         </div>
         <div class="skill-grid reveal">
@@ -1057,7 +1127,7 @@
     <section class="wrap" id="contact">
       <div class="contact-band reveal">
         <div>
-          <p class="kicker">06 — Contact</p>
+          <p class="kicker">07 — Contact</p>
           <h2>Let's build something that holds up in production.</h2>
           <p>
             I'm open to full-stack and applied-AI engineering roles — remote, or on-site in Gauteng.
